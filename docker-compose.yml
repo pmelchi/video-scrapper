@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: video-scrapper-backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+      - ./downloads:/app/downloads
+    environment:
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+    networks:
+      - video-scrapper-network
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: video-scrapper-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+    networks:
+      - video-scrapper-network
+
+networks:
+  video-scrapper-network:
+    driver: bridge
+
+volumes:
+  downloads:
+    driver: local
