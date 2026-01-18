@@ -10,9 +10,14 @@ services:
       - "8000:8000"
     volumes:
       - ./backend:/app
-      - ./downloads:/app/downloads
+      - downloads:/app/downloads
+      - queue-data:/app/queue
     environment:
       - PYTHONUNBUFFERED=1
+      - DOWNLOAD_DIR=/app/downloads
+      - QUEUE_DIR=/app/queue
+      - QUEUE_FILE=/app/queue/queue.json
+      - COMPLETED_FILE=/app/queue/completed.json
     restart: unless-stopped
     networks:
       - video-scrapper-network
@@ -36,4 +41,6 @@ networks:
 
 volumes:
   downloads:
+    driver: local
+  queue-data:
     driver: local

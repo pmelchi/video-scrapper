@@ -1,0 +1,60 @@
+name: Security Scanning
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+  schedule:
+    # Run weekly on Mondays
+    - cron: '0 0 * * 1'
+
+jobs:
+  python-security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11.7'
+      
+      - name: Install dependencies
+        run: |
+          pip install safety==2.3.5 bandit==1.7.5
+      
+      - name: Run Safety check
+        run: |
+          cd backend
+          safety check --file requirements.txt
+      
+      - name: Run Bandit
+        run: |
+          bandit -r backend/app -f json -o bandit-report.json || true
+          bandit -r backend/app
+
+  node-security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18.19.0'
+      
+      - name: Install dependencies
+        run: |
+          cd frontend
+          npm ci
+      
+      - name: Run npm audit
+        run: |
+          cd frontend
+          npm audit --audit-level=moderate
+      
+      - name: Run ESLint security
+        run: |
+          cd frontend
+          npm run lint:security || true
