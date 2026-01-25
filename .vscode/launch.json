@@ -1,0 +1,60 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+      {
+        "name": "🐛 Debug Backend (Python)",
+        "type": "debugpy",
+        "request": "launch",
+        "module": "uvicorn",
+        "args": [
+          "app.main:app",
+          "--host",
+          "0.0.0.0",
+          "--port",
+          "8000",
+          "--reload"
+        ],
+        "jinja": true,
+        "justMyCode": false,
+        "cwd": "${workspaceFolder}/backend",
+        "env": {
+          "PYTHONPATH": "${workspaceFolder}/backend",
+          "DOWNLOAD_DIR": "${workspaceFolder}/backend/downloads",
+          "QUEUE_DIR": "${workspaceFolder}/backend/queue",
+          "QUEUE_FILE": "${workspaceFolder}/backend/queue/queue.json",
+          "COMPLETED_FILE": "${workspaceFolder}/backend/queue/completed.json"
+        },
+        "console": "integratedTerminal"
+      },
+      {
+        "name": "🐛 Debug Frontend (Chrome)",
+        "type": "chrome",
+        "request": "launch",
+        "url": "http://localhost:3000",
+        "webRoot": "${workspaceFolder}/frontend/src",
+        "sourceMaps": true,
+        "sourceMapPathOverrides": {
+          "webpack:///src/*": "${webRoot}/*"
+        }
+      },
+      {
+        "name": "🐛 Debug Frontend (Edge)",
+        "type": "msedge",
+        "request": "launch",
+        "url": "http://localhost:3000",
+        "webRoot": "${workspaceFolder}/frontend/src",
+        "sourceMaps": true
+      }
+    ],
+    "compounds": [
+      {
+        "name": "🐛 Debug Full Stack",
+        "configurations": [
+          "🐛 Debug Backend (Python)",
+          "🐛 Debug Frontend (Chrome)"
+        ],
+        "preLaunchTask": "🐛 Start Frontend (Dev Mode - No Docker)",
+        "stopAll": true
+      }
+    ]
+  }

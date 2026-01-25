@@ -19,7 +19,11 @@ app = FastAPI(
 # CORS middleware
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000", "http://frontend:80"],
+    allow_origins=[
+        "http://localhost:3000",
+        "http://frontend:80",
+        "http://video-scrapper-frontend:80"
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

@@ -1,0 +1,54 @@
+# Docker Compose for local development (lighter setup with Vite dev server)
+# Use: docker compose -f docker-compose.dev.yml up
+# No nginx needed - Vite dev server handles everything with hot reload
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: video-scrapper-backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+      - downloads:/app/downloads
+      - queue-data:/app/queue
+    environment:
+      - PYTHONUNBUFFERED=1
+      - DOWNLOAD_DIR=/app/downloads
+      - QUEUE_DIR=/app/queue
+      - QUEUE_FILE=/app/queue/queue.json
+      - COMPLETED_FILE=/app/queue/completed.json
+    restart: unless-stopped
+    networks:
+      - video-scrapper-network
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.dev
+    container_name: video-scrapper-frontend-dev
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules  # Prevent overwriting node_modules
+    environment:
+      - NODE_ENV=development
+      - VITE_BACKEND_URL=http://backend:8000
+    depends_on:
+      - backend
+    restart: unless-stopped
+    networks:
+      - video-scrapper-network
+
+networks:
+  video-scrapper-network:
+    driver: bridge
+
+volumes:
+  downloads:
+    driver: local
+  queue-data:
+    driver: local

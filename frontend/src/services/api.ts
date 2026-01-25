@@ -4,12 +4,12 @@
 import axios from 'axios';
 import {
   JSONUploadResponse,
-  AnalysisResult,
   QueueEntry,
   QueueStatusResponse
 } from '../types';
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000/api/v1';
+// Use relative path for proxy (works in both dev via Vite proxy and prod via nginx)
+const API_BASE_URL = import.meta.env.VITE_API_URL || '/api/v1';
 
 const apiClient = axios.create({
   baseURL: API_BASE_URL,

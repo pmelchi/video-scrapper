@@ -1,0 +1,288 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "🚀 Start Application (Full Stack)",
+        "type": "shell",
+        "command": "docker compose up",
+        "windows": {
+          "command": "docker compose up"
+        },
+        "group": {
+          "kind": "build",
+          "isDefault": true
+        },
+        "presentation": {
+          "reveal": "always",
+          "panel": "new",
+          "focus": true
+        },
+        "problemMatcher": [],
+        "isBackground": true,
+        "options": {
+          "cwd": "${workspaceFolder}"
+        }
+      },
+      {
+        "label": "🔄 Rebuild & Start Application",
+        "type": "shell",
+        "command": "docker compose up --build",
+        "windows": {
+          "command": "docker compose up --build"
+        },
+        "group": "build",
+        "presentation": {
+          "reveal": "always",
+          "panel": "new",
+          "focus": true
+        },
+        "problemMatcher": [],
+        "isBackground": true,
+        "options": {
+          "cwd": "${workspaceFolder}"
+        }
+      },
+      {
+        "label": "🛑 Stop Application",
+        "type": "shell",
+        "command": "docker compose down",
+        "windows": {
+          "command": "docker compose down"
+        },
+        "group": "build",
+        "presentation": {
+          "reveal": "always",
+          "panel": "new"
+        },
+        "problemMatcher": [],
+        "options": {
+          "cwd": "${workspaceFolder}"
+        }
+      },
+      {
+        "label": "🔄 Restart Backend",
+        "type": "shell",
+        "command": "docker compose restart backend",
+        "windows": {
+          "command": "docker compose restart backend"
+        },
+        "group": "build",
+        "presentation": {
+          "reveal": "always",
+          "panel": "new"
+        },
+        "problemMatcher": [],
+        "options": {
+          "cwd": "${workspaceFolder}"
+        }
+      },
+      {
+        "label": "🔄 Restart Frontend",
+        "type": "shell",
+        "command": "docker compose restart frontend",
+        "windows": {
+          "command": "docker compose restart frontend"
+        },
+        "group": "build",
+        "presentation": {
+          "reveal": "always",
+          "panel": "new"
+        },
+        "problemMatcher": [],
+        "options": {
+          "cwd": "${workspaceFolder}"
+        }
+      },
+      {
+        "label": "▶️ Start Backend Only",
+        "type": "shell",
+        "command": "docker compose up backend",
+        "windows": {
+          "command": "docker compose up backend"
+        },
+        "group": "build",
+        "presentation": {
+          "reveal": "always",
+          "panel": "new",
+          "focus": true
+        },
+        "problemMatcher": [],
+        "isBackground": true,
+        "options": {
+          "cwd": "${workspaceFolder}"
+        }
+      },
+      {
+        "label": "▶️ Start Frontend Only",
+        "type": "shell",
+        "command": "docker compose up frontend",
+        "windows": {
+          "command": "docker compose up frontend"
+        },
+        "group": "build",
+        "presentation": {
+          "reveal": "always",
+          "panel": "new",
+          "focus": true
+        },
+        "problemMatcher": [],
+        "isBackground": true,
+        "options": {
+          "cwd": "${workspaceFolder}"
+        }
+      },
+      {
+        "label": "🐛 Start Backend (Dev Mode - No Docker)",
+        "type": "shell",
+        "command": "python -m app.main",
+        "windows": {
+          "command": "python -m app.main"
+        },
+        "group": "build",
+        "presentation": {
+          "reveal": "always",
+          "panel": "new",
+          "focus": true
+        },
+        "problemMatcher": [],
+        "isBackground": true,
+        "options": {
+          "cwd": "${workspaceFolder}/backend"
+        }
+      },
+      {
+        "label": "🐛 Start Frontend (Dev Mode - No Docker)",
+        "type": "shell",
+        "command": "npm run dev",
+        "windows": {
+          "command": "npm run dev"
+        },
+        "group": "build",
+        "presentation": {
+          "reveal": "always",
+          "panel": "new",
+          "focus": true
+        },
+        "problemMatcher": [],
+        "isBackground": true,
+        "options": {
+          "cwd": "${workspaceFolder}/frontend"
+        }
+      },
+      {
+        "label": "⚡ Start Dev Mode (No nginx - Vite in Docker)",
+        "type": "shell",
+        "command": "docker compose -f docker-compose.dev.yml up",
+        "windows": {
+          "command": "docker compose -f docker-compose.dev.yml up"
+        },
+        "group": {
+          "kind": "build",
+          "isDefault": false
+        },
+        "presentation": {
+          "reveal": "always",
+          "panel": "new",
+          "focus": true
+        },
+        "problemMatcher": [],
+        "isBackground": true,
+        "options": {
+          "cwd": "${workspaceFolder}"
+        }
+      },
+      {
+        "label": "🔄 Rebuild Dev Mode",
+        "type": "shell",
+        "command": "docker compose -f docker-compose.dev.yml up --build",
+        "windows": {
+          "command": "docker compose -f docker-compose.dev.yml up --build"
+        },
+        "group": "build",
+        "presentation": {
+          "reveal": "always",
+          "panel": "new",
+          "focus": true
+        },
+        "problemMatcher": [],
+        "isBackground": true,
+        "options": {
+          "cwd": "${workspaceFolder}"
+        }
+      },
+      {
+        "label": "📋 View Logs (All Services)",
+        "type": "shell",
+        "command": "docker compose logs -f",
+        "windows": {
+          "command": "docker compose logs -f"
+        },
+        "group": "build",
+        "presentation": {
+          "reveal": "always",
+          "panel": "new",
+          "focus": true
+        },
+        "problemMatcher": [],
+        "isBackground": true,
+        "options": {
+          "cwd": "${workspaceFolder}"
+        }
+      },
+      {
+        "label": "📋 View Backend Logs",
+        "type": "shell",
+        "command": "docker compose logs -f backend",
+        "windows": {
+          "command": "docker compose logs -f backend"
+        },
+        "group": "build",
+        "presentation": {
+          "reveal": "always",
+          "panel": "new",
+          "focus": true
+        },
+        "problemMatcher": [],
+        "isBackground": true,
+        "options": {
+          "cwd": "${workspaceFolder}"
+        }
+      },
+      {
+        "label": "📋 View Frontend Logs",
+        "type": "shell",
+        "command": "docker compose logs -f frontend",
+        "windows": {
+          "command": "docker compose logs -f frontend"
+        },
+        "group": "build",
+        "presentation": {
+          "reveal": "always",
+          "panel": "new",
+          "focus": true
+        },
+        "problemMatcher": [],
+        "isBackground": true,
+        "options": {
+          "cwd": "${workspaceFolder}"
+        }
+      },
+      {
+        "label": "🧹 Clean Up (Stop & Remove Volumes)",
+        "type": "shell",
+        "command": "docker compose down -v",
+        "windows": {
+          "command": "docker compose down -v"
+        },
+        "group": "build",
+        "presentation": {
+          "reveal": "always",
+          "panel": "new"
+        },
+        "problemMatcher": [],
+        "options": {
+          "cwd": "${workspaceFolder}"
+        }
+      }
+    ]
+  }

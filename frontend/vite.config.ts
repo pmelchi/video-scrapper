@@ -10,5 +10,14 @@ export default defineConfig({
     watch: {
       usePolling: true,
     },
+    // Proxy API requests to backend
+    // Defaults to 'backend' for Docker, override with VITE_BACKEND_URL env var if needed
+    proxy: {
+      '/api': {
+        target: process.env.VITE_BACKEND_URL || 'http://backend:8000',
+        changeOrigin: true,
+        secure: false,
+      },
+    },
   },
 })

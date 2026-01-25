@@ -1,33 +1,33 @@
 # Python Dependencies - Fixed Versions
 
 # Web Framework
-fastapi==0.104.1
-uvicorn[standard]==0.24.0
-python-multipart==0.0.6
+fastapi==0.128.0
+uvicorn[standard]==0.34.2
+python-multipart==0.0.20
 
 # Video Download
-yt-dlp==2023.11.16
+yt-dlp==2025.12.08
 
 # HTTP Client
-requests==2.31.0
+requests==2.32.3
 
 # Validation
-pydantic==2.5.0
-pydantic-settings==2.1.0
+pydantic==2.12.5
+pydantic-settings==2.7.0
 
 # File Locking
-filelock==3.13.1
+filelock==3.17.0
 
 # Utilities
-python-dotenv==1.0.0
+python-dotenv==1.0.1
 
 # Security Scanning (for CI/CD)
-safety==2.3.5
-bandit==1.7.5
+safety==3.7.0
+bandit==1.7.10
 
 # Development (optional, can be in dev requirements)
-pytest==7.4.3
-pytest-cov==4.1.0
-black==23.11.0
-flake8==6.1.0
-mypy==1.7.0
+pytest==9.0.2
+pytest-cov==6.0.0
+black==24.10.0
+flake8==7.1.1
+mypy==1.13.0

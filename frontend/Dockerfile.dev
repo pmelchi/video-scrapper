@@ -1,0 +1,20 @@
+# Frontend Dockerfile for Development (Vite dev server)
+FROM node:24.13.0-alpine
+
+WORKDIR /app
+
+# Copy package files
+COPY package*.json ./
+
+# Install dependencies
+RUN npm install
+
+# Copy source code (will be mounted as volume in docker-compose)
+# This copy is for initial setup, volume mount will override
+COPY . .
+
+# Expose Vite dev server port
+EXPOSE 3000
+
+# Start Vite dev server
+CMD ["npm", "run", "dev"]
